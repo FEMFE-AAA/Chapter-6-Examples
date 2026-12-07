@@ -4,7 +4,7 @@
   <settings ppi="120">
     <identity>
       <id>b642a756-132c-4d85-a612-a94b5617f172</id>
-      <revision>101</revision>
+      <revision>102</revision>
     </identity>
     <calculation>
       <precision>4</precision>
@@ -2281,7 +2281,7 @@
         <yaxes ymin="10" ymax="10.8" ytick="0.2" visible="True" decimalplaces="2" numberformat="General" />
         <y2axes isy2axis="false" y2min="-1" y2max="1" y2tick="0.5" visible="True" decimalplaces="3" numberformat="General" />
         <title2d title="" titlefont="Arial, 12pt" titlefontcolor="Black" />
-        <xylabel labelfont="Arial, 10pt" labelfontcolor="Black" tickfont="Courier New, 10pt" tickfontcolor="Black" xlabel="x" ylabel="y" y2label="y2" />
+        <xylabel labelfont="Arial, 10pt" labelfontcolor="Black" tickfont="Courier New, 10pt" tickfontcolor="Black" xlabel="x/L" ylabel="y" y2label="y2" />
         <legend isbordervisible="true" islegendvisible="true" legendbackcolor="White" legendbordercolor="Black" legendfont="Arial, 8pt" legendposition="NorthEast" textcolor="Black" />
         <traces>
           <trace seriesname="Linear elem." isy2data="false" isvisible="true" plotmethod="Lines" lineantialias="true" linecolor="Blue" linethickness="1" linepattern="Solid" fillmode="Auto" filltotrace="-1" filled="false" hatched="false" fillcolor="64, 0, 0, 255" hatchstyle="Percent20" symbolantialias="true" symbolsize="5" symboltype="Triangle" symbolborderthickness="1" symbolbordercolor="Blue" symbolfillcolor="White" />
