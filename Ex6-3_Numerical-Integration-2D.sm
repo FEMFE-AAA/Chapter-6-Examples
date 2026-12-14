@@ -1,0 +1,872 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?application progid="SMath Solver" version="1.5.0.9678"?>
+<worksheet xmlns="http://smath.info/schemas/worksheet/1.0">
+  <settings ppi="120">
+    <identity>
+      <id>b642a756-132c-4d85-a612-a94b5617f172</id>
+      <revision>137</revision>
+    </identity>
+    <calculation>
+      <precision>4</precision>
+      <exponentialThreshold>5</exponentialThreshold>
+      <trailingZeros>false</trailingZeros>
+      <significantDigitsMode>false</significantDigitsMode>
+      <mixedNumbers>false</mixedNumbers>
+      <roundingMode>0</roundingMode>
+      <approximateEqualAccuracy>3</approximateEqualAccuracy>
+      <fractions>decimal</fractions>
+    </calculation>
+    <pageModel active="true" viewMode="0" printGrid="false" printAreas="true" simpleEqualsOnly="false" printBackgroundImages="true" hideElementsHighlightings="false">
+      <paper id="1" orientation="Portrait" width="850" height="1100" />
+      <margins left="39" right="39" top="39" bottom="39" />
+      <header alignment="Center" color="#a9a9a9">&amp;[DATE] &amp;[TIME] - &amp;[FILENAME]</header>
+      <footer alignment="Center" color="#a9a9a9">&amp;[PAGENUM] / &amp;[COUNT]</footer>
+      <backgrounds />
+    </pageModel>
+    <dependencies>
+      <assembly name="SMath Core" version="1.75.9678.0" guid="a37cba83-b69c-4c71-9992-55ff666763bd" />
+      <assembly name="MathRegion" version="1.75.9678.0" guid="02f1ab51-215b-466e-a74d-5d8b1cf85e8d" />
+      <assembly name="PictureRegion" version="1.75.9678.0" guid="06b5df04-393e-4be7-9107-305196fcb861" />
+      <assembly name="SpecialFunctions" version="1.75.9678.0" guid="2814e667-4e12-48b1-8d51-194e480eabc5" />
+      <assembly name="TextRegion" version="1.75.9678.0" guid="485d28c5-349a-48b6-93be-12a35a1c1e39" />
+    </dependencies>
+  </settings>
+  <regions type="content">
+    <region left="0" top="9" width="773" height="62" border="true" color="#000000" fontSize="12" isBreakable="false">
+      <text lang="spa" width="764" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-family: Courier New; font-size: 12px;">Obtain the diffusion component of the conductivity matrix for a four-node linear quadrilateral element. The dimensions of the element in Cartesian space are as follows: a=100 mm, b=50 mm. Consider an element of unitary thickness.</p>
+        </content>
+      </text>
+    </region>
+    <region left="297" top="72" width="385" height="186" color="#ff0000">
+      <picture>
+        <raw format="png" encoding="base64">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</raw>
+      </picture>
+    </region>
+    <region left="9" top="81" width="150" height="23" border="true" color="#000000" fontSize="10" isBreakable="false">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-family: Courier New;">Nodal coordinates</p>
+        </content>
+      </text>
+    </region>
+    <region left="9" top="108" width="82" height="24" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">a</e>
+          <e type="operand">100</e>
+          <e type="operand" style="unit">mm</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="126" top="108" width="74" height="24" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">b</e>
+          <e type="operand">50</e>
+          <e type="operand" style="unit">mm</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="126" width="107" height="27" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">x</e>
+          <e type="operand">0</e>
+          <e type="operand">a</e>
+          <e type="operand">a</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="function" args="6">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="153" width="107" height="27" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">y</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">b</e>
+          <e type="operand">b</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="function" args="6">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="180" width="58" height="24" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">w</e>
+          <e type="operand">1</e>
+          <e type="operand" style="unit">m</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="90" top="180" width="116" height="23" color="#000000" fontSize="10" isBreakable="false">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-family: Arial;">Unitary thickness</p>
+        </content>
+      </text>
+    </region>
+    <region left="9" top="252" width="419" height="23" border="true" color="#000000" fontSize="10" isBreakable="false">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-family: Arial; font-weight: normal;">Shape functions and their derivatives - Linear quadrilateral (4 nodes)</p>
+        </content>
+      </text>
+    </region>
+    <region left="9" top="279" width="222" height="150" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">N</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">4</e>
+          <e type="operand">1</e>
+          <e type="function" args="6">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="243" top="279" width="448" height="164" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">dN</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">N</e>
+          <e type="operand">1</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">ξ</e>
+          <e type="function" args="2">diff</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">N</e>
+          <e type="operand">1</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">diff</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">N</e>
+          <e type="operand">2</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">ξ</e>
+          <e type="function" args="2">diff</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">N</e>
+          <e type="operand">2</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">diff</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">N</e>
+          <e type="operand">3</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">ξ</e>
+          <e type="function" args="2">diff</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">N</e>
+          <e type="operand">3</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">diff</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">N</e>
+          <e type="operand">4</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">ξ</e>
+          <e type="function" args="2">diff</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">N</e>
+          <e type="operand">4</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">diff</e>
+          <e type="operand">4</e>
+          <e type="operand">2</e>
+          <e type="function" args="10">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+        <result action="symbolic">
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">4</e>
+          <e type="operand">2</e>
+          <e type="function" args="10">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="9" top="441" width="497" height="137" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">J</e>
+          <e type="operand">ξ</e>
+          <e type="operand">0</e>
+          <e type="function" args="2">dN</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">x</e>
+          <e type="operand">i</e>
+          <e type="function" args="2">el</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="function" args="4">sum</e>
+          <e type="operand">ξ</e>
+          <e type="operand">0</e>
+          <e type="function" args="2">dN</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">y</e>
+          <e type="operand">i</e>
+          <e type="function" args="2">el</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="function" args="4">sum</e>
+          <e type="operand">0</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">dN</e>
+          <e type="operand">i</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">x</e>
+          <e type="operand">i</e>
+          <e type="function" args="2">el</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="function" args="4">sum</e>
+          <e type="operand">0</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">dN</e>
+          <e type="operand">i</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">y</e>
+          <e type="operand">i</e>
+          <e type="function" args="2">el</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="function" args="4">sum</e>
+          <e type="operand">2</e>
+          <e type="operand">2</e>
+          <e type="function" args="6">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+        <contract>
+          <e type="operand" style="unit">mm</e>
+        </contract>
+        <result action="numeric">
+          <e type="operand">50.00</e>
+          <e type="operand">0.000</e>
+          <e type="operand">0.000</e>
+          <e type="operand">25.00</e>
+          <e type="operand">2</e>
+          <e type="operand">2</e>
+          <e type="function" args="6">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="9" top="576" width="223" height="23" border="true" color="#000000" fontSize="10" isBreakable="false">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-family: Arial;">Matrix of shape function derivatives</p>
+        </content>
+      </text>
+    </region>
+    <region left="9" top="603" width="257" height="65" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">i</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="3">B.i</e>
+          <e type="operand">J</e>
+          <e type="operand">1</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">^</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">dN</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">dN</e>
+          <e type="operand">i</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">mat</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="666" width="454" height="32" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">B</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="3">B.i</e>
+          <e type="operand">2</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="3">B.i</e>
+          <e type="operand">3</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="3">B.i</e>
+          <e type="operand">4</e>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="3">B.i</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="function" args="6">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="693" width="505" height="52" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">ξ</e>
+          <e type="operand">η</e>
+          <e type="function" args="2">B</e>
+        </input>
+        <contract>
+          <e type="operand">1</e>
+          <e type="operand" style="unit">m</e>
+          <e type="operator" args="2">/</e>
+        </contract>
+        <result action="symbolic">
+          <e type="operand">5</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">10</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">mat</e>
+          <e type="operand">5</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">10</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">mat</e>
+          <e type="operand">5</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">10</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">mat</e>
+          <e type="operand">5</e>
+          <e type="operand">1</e>
+          <e type="operand">η</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">10</e>
+          <e type="operand">1</e>
+          <e type="operand">ξ</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">mat</e>
+          <e type="operand">1</e>
+          <e type="operand">4</e>
+          <e type="function" args="6">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="9" top="747" width="292" height="23" border="true" color="#000000" fontSize="10" isBreakable="false">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-family: Arial;">Constitutive law matrix - Thermal conductivities</p>
+        </content>
+      </text>
+    </region>
+    <region left="9" top="765" width="97" height="41" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">k.x</e>
+          <e type="operand">100</e>
+          <e type="operand" style="unit">W</e>
+          <e type="operand" style="unit">m</e>
+          <e type="operand" style="unit">K</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="117" top="765" width="97" height="41" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">k.y</e>
+          <e type="operand">100</e>
+          <e type="operand" style="unit">W</e>
+          <e type="operand" style="unit">m</e>
+          <e type="operand" style="unit">K</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="801" width="92" height="55" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">D</e>
+          <e type="operand">k.x</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">k.y</e>
+          <e type="operand">2</e>
+          <e type="operand">2</e>
+          <e type="function" args="6">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="855" width="481" height="23" border="true" color="#000000" fontSize="10" isBreakable="false">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-family: Arial;">Elemental conductivities matrix - Numerical integration by Gaussian quadrature</p>
+        </content>
+      </text>
+    </region>
+    <region left="9" top="882" width="136" height="29" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">K.d</e>
+          <e type="operand">4</e>
+          <e type="operand">4</e>
+          <e type="function" args="2">matrix</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="909" width="54" height="24" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">np</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="81" top="909" width="54" height="24" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">nq</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="936" width="757" height="53" color="#000000" fontSize="10" isBreakable="false">
+      <text lang="spa" width="755" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-family: Arial;">The Gaussian quadrature integration is performed through summations over each of the geometric dimensions of the function for each matrix component. Given the polynomial order of the shape functions of the linear element, and therefore of the resulting function obtained from the product of their derivatives, a second-order Gaussian quadrature is adopted.</p>
+        </content>
+      </text>
+    </region>
+    <region left="9" top="990" width="424" height="23" border="true" color="#000000" fontSize="10" isBreakable="false">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-family: Arial;">Coordinates and integration weigths - 2nd order Gaussian quadrature</p>
+        </content>
+      </text>
+    </region>
+    <region left="9" top="1017" width="104" height="83" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">ξ.CG</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="function" args="1">sqrt</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="function" args="1">sqrt</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="117" top="1017" width="104" height="83" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">η.CG</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="function" args="1">sqrt</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="function" args="1">sqrt</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="234" top="1035" width="73" height="45" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">W.CG</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="1098" width="724" height="104" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">i</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">i</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">j</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">j</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">j</e>
+          <e type="operand">j</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">K.d</e>
+          <e type="operand">i</e>
+          <e type="operand">j</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">K.d</e>
+          <e type="operand">i</e>
+          <e type="operand">j</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">w</e>
+          <e type="operand">ξ.CG</e>
+          <e type="operand">ip</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">η.CG</e>
+          <e type="operand">iq</e>
+          <e type="function" args="2">el</e>
+          <e type="function" args="2">B</e>
+          <e type="operand">i</e>
+          <e type="function" args="2">el</e>
+          <e type="function" args="1">transpose</e>
+          <e type="operand">D</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">ξ.CG</e>
+          <e type="operand">ip</e>
+          <e type="function" args="2">el</e>
+          <e type="operand">η.CG</e>
+          <e type="operand">iq</e>
+          <e type="function" args="2">el</e>
+          <e type="function" args="2">B</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">el</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">J</e>
+          <e type="function" args="1">det</e>
+          <e type="operand">W.CG</e>
+          <e type="operand">ip</e>
+          <e type="function" args="2">el</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">W.CG</e>
+          <e type="operand">iq</e>
+          <e type="function" args="2">el</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">*</e>
+          <e type="bracket">(</e>
+          <e type="operand">iq</e>
+          <e type="operand">1</e>
+          <e type="operand">nq</e>
+          <e type="function" args="4">sum</e>
+          <e type="operand">ip</e>
+          <e type="operand">1</e>
+          <e type="operand">np</e>
+          <e type="function" args="4">sum</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="function" args="4">for</e>
+          <e type="function" args="4">for</e>
+        </input>
+      </math>
+    </region>
+    <region left="18" top="1206" width="363" height="93" color="#000000" fontSize="10">
+      <math significantDigitsMode="true" roundingMode="1" trailingZeros="true">
+        <input>
+          <e type="operand">K.d</e>
+        </input>
+        <contract>
+          <e type="operand" style="unit">W</e>
+          <e type="operand" style="unit">K</e>
+          <e type="operator" args="2">/</e>
+        </contract>
+        <result action="numeric">
+          <e type="operand">83.33</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">16.67</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">41.67</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">58.33</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">16.67</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">83.33</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">58.33</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">41.67</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">41.67</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">58.33</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">83.33</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">16.67</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">58.33</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">41.67</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">16.67</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">83.33</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">mat</e>
+          <e type="operand">4</e>
+          <e type="operand">4</e>
+          <e type="function" args="18">mat</e>
+        </result>
+      </math>
+    </region>
+  </regions>
+</worksheet>
